@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Keyyyy! </title>
+    <style>
+        /* --- STYLE DASAR --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #ffdee9, #b5fffc);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- ANIMASI BACKGROUND (AWAN & BALON) --- */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 100px;
+            box-shadow: 0 8px 32px rgba(255, 182, 193, 0.3);
+            animation: floatClouds 25s linear infinite;
+            z-index: 1;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+        }
+        .c1 { width: 150px; height: 60px; top: 10%; left: -200px; }
+        .c1::before { width: 70px; height: 70px; top: -30px; left: 20px; }
+        .c1::after { width: 90px; height: 90px; top: -45px; left: 60px; }
+
+        .c2 { width: 200px; height: 70px; top: 60%; left: -250px; animation-delay: 5s; animation-duration: 30s; }
+        .c2::before { width: 90px; height: 90px; top: -40px; left: 30px; }
+        .c2::after { width: 110px; height: 110px; top: -55px; left: 80px; }
+
+        @keyframes floatClouds {
+            0% { transform: translateX(-10%); }
+            100% { transform: translateX(120vw); }
+        }
+
+        .balloon-bg {
+            position: absolute;
+            font-size: 40px;
+            bottom: -100px;
+            animation: flyUp 15s linear infinite;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        @keyframes flyUp {
+            0% { bottom: -100px; transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(50px) rotate(10deg); }
+            100% { bottom: 105vh; transform: translateX(-50px) rotate(-10deg); }
+        }
+
+        /* --- KARTU UTAMA --- */
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 40px;
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            z-index: 10;
+            position: relative;
+            animation: scaleUp 1s ease-out;
+        }
+        @keyframes scaleUp {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: #d15a7c;
+            font-size: 26px;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* --- FOTO BINGKAI PINK (PROPORSIONAL & MUKA JELAS) --- */
+        .photo-container {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            border: 5px solid #ffb6c1;
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.8);
+            overflow: hidden;
+            background-color: #ffe4e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Mencegah gambar menjadi gepeng */
+            object-position: center 20%; /* Memposisikan fokus kamera agak ke atas tepat di wajah */
+        }
+
+        /* --- TEKS UCAPAN --- */
+        .ucapan {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        /* --- TOMBOL INTERAKTIF --- */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 80%;
+        }
+        .btn-music {
+            background: linear-gradient(45deg, #ff6b8b, #ff8e91);
+            color: white;
+        }
+        .btn-music:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.4);
+        }
+        .btn-kado {
+            background: linear-gradient(45deg, #ffa6b8, #ffcbcb);
+            color: #7d3c4a;
+        }
+        .btn-kado:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 166, 184, 0.4);
+        }
+
+        /* --- POPUP KADO --- */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            z-index: 100;
+            text-align: center;
+            width: 80%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+        .popup.active {
+            display: block;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 99;
+        }
+        .overlay.active { display: block; }
+        .popup h2 { color: #d15a7c; margin-bottom: 15px; }
+        .close-btn {
+            margin-top: 20px;
+            background: #ddd;
+            color: #333;
+            width: auto;
+            padding: 8px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <div class="balloon-bg" style="left: 10%; animation-delay: 0s;">🎈</div>
+    <div class="balloon-bg" style="left: 30%; animation-delay: 4s; animation-duration: 18s;">🎈</div>
+    <div class="balloon-bg" style="left: 75%; animation-delay: 2s; animation-duration: 12s;">🎈</div>
+    <div class="balloon-bg" style="left: 85%; animation-delay: 7s;">🎈</div>
+
+    <div class="card">
+        <h1>Selamat Ulang Tahun, Keyline! ✨</h1>
+        
+        <div class="photo-container">
+            <img src="Key.jpeg" alt="Foto Cantik Dia">
+        </div>
+
+        <div class="ucapan">
+            "Semoga tahun ini membawa kebahagiaan tak terhingga buat kamu. I love you but just as friend! Dan tetap jadi yang tercantik versi diri Key." ❤️
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-music" onclick="toggleMusic()">🎵 Putar Lagu Musik</button>
+            <button class="btn-kado" onclick="openKado()">🎁 Buka Kado Virtual</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeKado()"></div>
+    <div class="popup" id="popup">
+        <h2>SUPRIIIIII! 💝</h2>
+        <p>Kado aslinya sudah aku siapkan, nanti ditunggu ya hehe:)</p>
+        <button class="close-btn" onclick="closeKado()">Tutup</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="lagu.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        let musicPlaying = false;
+
+        function toggleMusic() {
+            const btn = document.querySelector('.btn-music');
+            if (!musicPlaying) {
+                music.play().catch(error => {
+                    alert("Klik browser kamu sekali lagi lalu tekan tombol musik ya, untuk izin memutar audio.");
+                });
+                btn.innerHTML = "⏸️ Pause Musik";
+                musicPlaying = true;
+                makeConfetti();
+            } else {
+                music.pause();
+                btn.innerHTML = "🎵 Putar Lagu Musik";
+                musicPlaying = false;
+            }
+        }
+
+        function openKado() {
+            document.getElementById('popup').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closeKado() {
+            document.getElementById('popup').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        function makeConfetti() {
+            for(let i=0; i<10; i++) {
+                setTimeout(() => {
+                    const b = document.createElement('div');
+                    b.className = 'balloon-bg';
+                    b.innerHTML = ['🎈', '❤️', '🌸', '✨'][Math.floor(Math.random() * 4)];
+                    b.style.left = Math.random() * 100 + 'vw';
+                    b.style.fontSize = Math.random() * 20 + 30 + 'px';
+                    b.style.animationDuration = Math.random() * 5 + 5 + 's';
+                    document.body.appendChild(b);
+                    setTimeout(() => b.remove(), 10000);
+                }, i * 300);
+            }
+        }
+    </script>
+</body>
+</html>
